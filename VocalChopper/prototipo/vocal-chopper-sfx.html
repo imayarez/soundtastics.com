@@ -143,6 +143,36 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:4px;pad
 #lcd .big{font-size:17px}
 #lcd small{font-size:9px;display:block}
 #srcV{display:none}
+/* v3: pantalla grande y parametros pequeños en una barra inferior */
+.sidepan{display:none}
+.pan{left:24px;width:932px}
+#pan1{top:78px;height:288px}#pan2{top:372px;height:214px}
+#modes{left:38px;top:126px;width:904px}
+#screenBox{left:38px;top:168px;width:904px;height:192px}
+#screen{left:40px;top:170px;width:900px;height:188px}
+#dirs{left:546px;top:380px}
+#knobs{left:24px;width:932px;top:434px;height:144px}
+.kl{margin-bottom:8px}.kv{margin-top:28px}
+.kn+.kn::before{top:10px;bottom:46px}
+#bar2{left:0;top:594px;width:980px;height:58px}
+#bar2 .lab{position:absolute;top:15px;transform:none;font-size:13px;padding:3px 9px;border-width:3px}
+#labIn{left:40px}#labOut{right:40px;left:auto}
+#bar2 .io{top:1px;width:56px;right:auto}
+#bar2 #ioIn{left:116px}#bar2 #ioOut{left:808px}
+#bar2 .io .kw{width:56px;height:56px;margin:0}
+#bar2 .io .cap{left:8px;top:8px;width:40px;height:40px}
+#bar2 .io .kbase{left:8px;top:8px;width:40px;height:40px;box-shadow:0 3px 0 #6e0a0d,0 4px 6px rgba(0,0,0,.35),inset 0 2px 2px rgba(255,255,255,.35)}
+#bar2 .io .cap i{height:14px;width:3px;margin-left:-1.5px;top:3px}
+#bar2 .ioEnds{display:none}
+#bar2 #bLib,#bar2 #bImp,#bar2 #limBox,#bar2 #bRender{top:9px;height:40px;width:104px;flex-direction:row;gap:7px;padding:0 4px;font:600 12.5px/1 Oswald,"Arial Narrow",Impact,sans-serif}
+#bar2 #bLib svg,#bar2 #bImp svg{width:16px;height:16px}
+#bar2 #bLib{left:196px}#bar2 #bImp{left:308px}
+#bar2 #limBox{left:568px}#bar2 #bRender{left:680px}
+#bar2 #limLed{width:12px;height:12px}
+#bar2 #bRender .dot{width:22px;height:22px}
+#bar2 #bRender svg.prog{inset:-3px;width:28px;height:28px}
+#bar2 #rIco{width:12px;height:12px}
+#bar2 #lcd{left:426px;top:9px;width:128px;height:40px;flex-direction:row;gap:8px;padding:0 8px;justify-content:center}
 #help b{color:#fff}
 /* mandos: el cuerpo (con su sombra) no gira; solo giran la marca y el moleteado. Aspecto idéntico al original */
 .cap{background:none!important;box-shadow:none!important}
@@ -161,25 +191,20 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:4px;pad
  <img id="by" class="abs" src="data:image/png;base64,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" alt="by soundtastics">
  <input type="file" id="file" accept="audio/*,.wav,.mp3,.aiff,.aif,.flac,.ogg" hidden>
      <button id="bAjustes" class="btn abs" title="Ajustes del motor"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
- <div id="panL" class="sidepan"></div><div id="panR" class="sidepan"></div>
- <div id="lcd" class="abs" title="Arrastra arriba/abajo para cambiar el tempo (en el plugin sigue al DAW)"><span class="big" id="bpmV">120.0</span><small>BPM<br><span id="srcV">—</span></small></div>
- <div id="colL" class="col">
-  <div class="lab" style="top:14px">INPUT</div>
+ <div id="bar2" class="abs">
+  <div class="lab" id="labIn">INPUT</div>
   <div class="io" id="ioIn"><span class="silk">IN</span></div>
-  <div class="ioEnds"><span>-24</span><span>+12</span></div>
   <button id="bLib" class="btn" title="Librería de fábrica"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.5 5.2l3.8-1 4 15.4-3.8 1z"/></svg>Librería</button>
   <button id="bImp" class="btn" title="Importar audio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg>Importar</button>
-   </div>
- <div id="colR" class="col">
-  <div class="lab" style="top:14px">OUTPUT</div>
-  <div class="io" id="ioOut"><span class="silk">OUT</span></div>
-  <div class="ioEnds"><span>-∞</span><span>+6</span></div>
+  <div id="lcd" class="abs" title="Arrastra arriba/abajo para cambiar el tempo (en el plugin sigue al DAW)"><span class="big" id="bpmV">120.0</span><small>BPM<br><span id="srcV">—</span></small></div>
   <div id="limBox"><i id="limLed"></i><span id="limTxt">LIMIT</span></div>
   <button id="bRender" class="abs" draggable="false" title="Renderiza el resultado. Cuando esté listo, arrástralo a una pista o haz clic para descargar"><span class="dot"><svg class="prog" viewBox="0 0 44 44"><circle id="progC" cx="22" cy="22" r="20" fill="none" stroke-width="3" stroke-dasharray="125.7" stroke-dashoffset="125.7"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" id="rIco"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg></span><span id="rTxt">RENDER FILE</span></button>
+  <div class="io" id="ioOut"><span class="silk">OUT</span></div>
+  <div class="lab" id="labOut">OUTPUT</div>
  </div>
  <div id="pan1" class="pan"></div>
- <div class="tag abs" style="left:164px;top:90px">CHOPPER</div>
- <i class="rule abs" style="left:338px;top:110px;width:478px"></i>
+ <div class="tag abs" style="left:38px;top:90px">CHOPPER</div>
+ <i class="rule abs" style="left:212px;top:110px;width:730px"></i>
  <div id="modes" class="abs"></div>
  <div id="screenBox" class="abs"></div>
  <div id="screen" class="abs">
@@ -205,7 +230,7 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:4px;pad
  </div>
  <div id="toast"></div>
  <div id="pan2" class="pan"></div>
- <div class="tag abs" style="left:164px;top:414px">MACROS</div>
+ <div class="tag abs" style="left:38px;top:382px">MACROS</div>
  <div id="dirs" class="abs"></div>
  <div id="knobs" class="abs"></div>
  <div id="bar" class="abs" style="display:none">
@@ -688,7 +713,7 @@ function uiTrans(){$('#bPlay').classList.toggle('on',S.playing);}
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>m.classList.remove('open'));}
 
 // ================= VISOR
-const cv=$('#wave'),g2=cv.getContext('2d'),VW=648,VH=206,PADX=12,TOP=26,BOT=22;
+const cv=$('#wave'),g2=cv.getContext('2d'),VW=900,VH=190,PADX=12,TOP=26,BOT=22;
 let dpr=1,layer=null,peaksDirty=true,trail=[],drag=null,hoverX=-1;
 const X=t=>PADX+t/S.buf.duration*(VW-2*PADX),Tm=x=>clamp((x-PADX)/(VW-2*PADX),0,1)*S.buf.duration;
 function sizeCanvas(){dpr=Math.min(2,window.devicePixelRatio||1)*Math.max(1,scale>.7?1:1.4);cv.width=VW*dpr;cv.height=VH*dpr;peaksDirty=true;}
