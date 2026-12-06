@@ -206,6 +206,9 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:6px;pad
 #inLbl,#outLbl{top:334px!important;font-size:15px!important;width:78px!important;text-align:center}
 #inLbl{left:211px!important}#outLbl{left:1247px!important}
 #limLed{left:1281px!important;top:248px!important}
+#ioIn,#ioOut,#inLbl,#outLbl,#limLed{display:none!important}
+#ovSet{padding:14px 34px}#ovSet h3{margin:0 0 10px}#ovSet .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px}#ovSet .f label{margin-bottom:5px}#ovSet .seg button{padding:8px 2px}#ovSet .note{grid-column:1/-1!important}
+#ovSet .f:has(#segDir){grid-column:span 2}#ovSet{padding:10px 34px}#ovSet h3{margin:0 0 6px}#ovSet .grid{gap:6px 22px}#ovSet .seg button{padding:6px 2px}#ovSet input[type=range]{height:22px}#ovSet .rv{display:none}#ovSet .note{display:none}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head><body>
 <div id="stage">
@@ -268,7 +271,7 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:6px;pad
  <button class="hw" id="bPlay" title="Play (espacio)"><i class="led"></i><svg width="20" height="20" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>
  <button class="hw" id="bStop" title="Stop"><i class="led"></i><svg width="18" height="18" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="2"/></svg></button>
  <button class="hw" id="bRec" title="Grabar desde micrófono"><i class="led"></i><svg width="20" height="20" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#ff4d5a" stroke-width="2.6"/></svg></button>
- <span class="tl" id="ver" style="margin-left:6px">p35</span><span class="hint">Solo para probar aquí. No forma parte del plugin: dentro del DAW manda su transporte.</span></div>
+ <span class="tl" id="ver" style="margin-left:6px">p38</span><span class="hint">Solo para probar aquí. No forma parte del plugin: dentro del DAW manda su transporte.</span></div>
 <div id="help"><b>Vocal Chopper · by soundtastics.</b> El selector rojo cambia el modo rítmico. Dale a PLAY y toca chops con el teclado (A W S E D F…) o manteniendo clic en la onda.</div>
 <script>
 {
@@ -865,7 +868,7 @@ let scale=1;
 function fit(){scale=Math.min(1,(window.innerWidth-16)/1100);$('#panel').style.transform=`scale(${scale})`;$('#stage').style.height=(528*scale+28)+'px';sizeCanvas();}
 window.addEventListener('resize',fit);
 initKnobs();fit();loadPatch(0);uiSet();draw();
-window.VC={S,applyAll};
+window.VC={S,applyAll,P,setV,getV};
 }
 </script>
 <script>
@@ -894,9 +897,14 @@ window.VC={S,applyAll};
   const m=q('#m2 button[data-v="'+i+'"]');if(m)m.click();}));
  q('#dLatch').addEventListener('click',()=>q('#bLatch').click());
  (function(){const note=q('#ovSet .note');if(!note)return;
-  note.insertAdjacentHTML('beforebegin','<div class="f"><label>DIRECCIÓN</label><div class="seg" id="segDir"><button data-i="0">ADELANTE</button><button data-i="1">ATRÁS</button><button data-i="2">PING-PONG</button><button data-i="3">ALEATORIA</button></div></div><div class="f"><label>LATCH (BUCLE FIJO)</label><div class="seg" id="segLatch"><button data-i="0">OFF</button><button data-i="1">ON</button></div></div>');
+  note.insertAdjacentHTML('beforebegin','<div class="f"><label>DIRECCIÓN</label><div class="seg" id="segDir"><button data-i="0">ADELANTE</button><button data-i="1">ATRÁS</button><button data-i="2">PING-PONG</button><button data-i="3">ALEATORIA</button></div></div><div class="f"><label>ENTRADA (IN) <span id="inV"></span></label><input type="range" id="rIn" min="0" max="1" step="0.01"></div><div class="f"><label>SALIDA (OUT) <span id="outV"></span> <i id="limLed2" title="Limitador de seguridad" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3a0b0e;vertical-align:middle;margin-left:6px"></i></label><input type="range" id="rOut" min="0" max="1" step="0.01"></div><div class="f"><label>LATCH (BUCLE FIJO)</label><div class="seg" id="segLatch"><button data-i="0">OFF</button><button data-i="1">ON</button></div></div>');
   q('#segDir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const bt=q('#dirs .lamp[data-v="'+b.dataset.i+'"]');if(bt&&!bt.disabled)bt.click();setTimeout(()=>window.__sync2&&window.__sync2(),0);});
   q('#segLatch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=q('#bLatch').classList.contains('on');if((+b.dataset.i===1)!==on)q('#bLatch').click();setTimeout(()=>window.__sync2&&window.__sync2(),0);});})();
+ (function(){const ri=q('#rIn'),ro=q('#rOut');if(!ri||!window.VC)return;const fmt=v=>(v*100|0)+'%';
+  const show=()=>{q('#inV').textContent=fmt(VC.getV('in'));q('#outV').textContent=fmt(VC.getV('out'));};
+  ri.value=VC.getV('in');ro.value=VC.getV('out');show();
+  ri.addEventListener('input',()=>{VC.setV('in',+ri.value);show();});ro.addEventListener('input',()=>{VC.setV('out',+ro.value);show();});
+  setInterval(()=>{const l=q('#limLed'),l2=q('#limLed2');if(l&&l2){const on=l.classList.contains('on');l2.style.background=on?'#ff2d2d':'#3a0b0e';l2.style.boxShadow=on?'0 0 8px 2px rgba(255,40,40,.85)':'none';}},150);})();
  window.__sync2=()=>{const S=window.VC&&VC.S,selc=S&&S.sel>=0?S.chops[S.sel]:null,d=q('#t2').textContent;
   qa('#segDir button').forEach(b=>{const k=+b.dataset.i;b.disabled=!!selc&&k>1;b.style.opacity=b.disabled?'.35':'';b.classList.toggle('on',selc?((k===0&&selc.dir==='FWD')||(k===1&&selc.dir==='REV')):['FORWARD','REVERSE','PING-PONG','RANDOM'][k]===d);});
   const on=q('#bLatch').classList.contains('on');qa('#segLatch button').forEach(b=>b.classList.toggle('on',(+b.dataset.i===1)===on));};
