@@ -208,8 +208,8 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:6px;pad
  <div id="dirs" class="abs"><div class="d"><button class="lamp" data-v="0" title="Dirección de reproducción: elige una"></button><span class="lbl">FORWARD</span></div><div class="d"><button class="lamp" data-v="1" title="Dirección de reproducción: elige una"></button><span class="lbl">REVERSE</span></div><div class="d"><button class="lamp" data-v="2" title="Dirección de reproducción: elige una"></button><span class="lbl">PING-PONG</span></div><div class="d"><button class="lamp" data-v="3" title="Dirección de reproducción: elige una"></button><span class="lbl">RANDOM</span></div><div class="d"><button class="lamp" id="dLatch" title="Latch: el chop o el roll se queda en bucle"></button><span class="lbl">LATCH ∞</span></div></div>
  <i id="dline" class="abs"></i>
  <svg id="leaders" class="abs" viewBox="0 0 1536 1024" fill="none" stroke="#2a2b2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
- <path d="M632 815 H662 L689 832"/><path d="M632 858 H685"/><path d="M632 900 H662 L689 884"/>
- <path d="M858 832 L884 815 H914"/><path d="M860 858 H914"/><path d="M858 884 L884 900 H914"/></svg>
+ <path d="M632 804 H662 L689 828"/><path d="M632 840 H662 L689 848"/><path d="M632 876 H662 L689 868"/><path d="M632 912 H662 L689 888"/>
+ <path d="M858 836 L884 822 H914"/><path d="M860 858 H914"/><path d="M858 880 L884 894 H914"/></svg>
  <div id="rot" class="abs" title="Modo rítmico: clic para cambiar"><div class="rb"><i></i></div></div>
  <div class="io" id="ioIn"></div><span id="inLbl" class="abs lbl">IN</span>
  <div class="io" id="ioOut"></div><i id="limLed" title="Limitador de seguridad"></i><span id="outLbl" class="abs lbl">OUT</span>
@@ -227,7 +227,7 @@ select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:6px;pad
  <button class="hw" id="bPlay" title="Play (espacio)"><i class="led"></i><svg width="20" height="20" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>
  <button class="hw" id="bStop" title="Stop"><i class="led"></i><svg width="18" height="18" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="2"/></svg></button>
  <button class="hw" id="bRec" title="Grabar desde micrófono"><i class="led"></i><svg width="20" height="20" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#ff4d5a" stroke-width="2.6"/></svg></button>
- <span class="tl" id="ver" style="margin-left:6px">p11</span><span class="hint">Solo para probar aquí. No forma parte del plugin: dentro del DAW manda su transporte.</span></div>
+ <span class="tl" id="ver" style="margin-left:6px">p13</span><span class="hint">Solo para probar aquí. No forma parte del plugin: dentro del DAW manda su transporte.</span></div>
 <div id="help"><b>Vocal Chopper · by soundtastics.</b> El selector rojo cambia el modo rítmico. Dale a PLAY y toca chops con el teclado (A W S E D F…) o manteniendo clic en la onda.</div>
 <script>
 {
@@ -834,13 +834,19 @@ window.VC={S,applyAll};
  qa('.kw').forEach(w=>{const svg=w.querySelector('svg'),io=!!w.closest('.io');let t='';
   const r=io?45:48.5;[-143,-117,-90,-64,-37,37,64,90,117,143].forEach(d=>{const a=d*Math.PI/180;t+=`<circle class="dotm" cx="${50+r*Math.sin(a)}" cy="${50-r*Math.cos(a)}" r="${io?3:2.8}"/>`;});
   svg.insertAdjacentHTML('afterbegin',t);const b=document.createElement('div');b.className='kbase';w.insertBefore(b,w.querySelector('.cap'));});
- const names=['STRAIGHT','STUTTER','BUILD UP','TRIPLETS','GLITCH','CHOP SEQ'],ang=[-30,-90,-150,30,90,150],ys=[687,730,772],mo=[];
- const rb=q('#rot .rb');
- names.forEach((n,i)=>{const L=i<3,y=ys[i%3];const el=document.createElement('div');el.className='mo '+(L?'L':'R');el.style.top=(y-15)+'px';
+ const names=['STRAIGHT','REVERSE','STUTTER','BUILD UP','TRIPLETS','GLITCH','CHOP SEQ'],preset={'STRAIGHT':0,'STUTTER':1,'BUILD UP':2,'TRIPLETS':3,'GLITCH':4,'CHOP SEQ':5},ang=[-38,-72,-108,-142,30,90,150],mo=[];
+ const rowY=[676,712,748,784,694,730,766];
+ const rb=q('#rot .rb');window.__mode='STRAIGHT';
+ const selectMode=i=>{const n=names[i],was=window.__mode;
+  if(n==='REVERSE'){const b=q('#m1 button[data-i="0"]');if(b)b.click();const l=q('#dirs .lamp[data-v="1"]');if(l)l.click();}
+  else{if(was==='REVERSE'){const l=q('#dirs .lamp[data-v="0"]');if(l)l.click();}const b=q('#m1 button[data-i="'+preset[n]+'"]');if(b)b.click();}
+  setTimeout(()=>sync(),0);};
+ names.forEach((n,i)=>{const L=i<4,y=rowY[i];const el=document.createElement('div');el.className='mo '+(L?'L':'R');el.style.top=(y-15)+'px';
   if(L){el.style.left='506px';el.style.width='114px';el.innerHTML=`<span class="ml"></span><span>${n}</span>`;}else{el.style.left='926px';el.innerHTML=`<span>${n}</span>`;}
-  el.addEventListener('click',()=>{const b=q('#m1 button[data-i="'+i+'"]');if(b)b.click();});inner.appendChild(el);mo.push(el);});
- q('#rot').addEventListener('click',()=>q('#x1').click());
- q('#rot').addEventListener('wheel',e=>{e.preventDefault();q(e.deltaY>0?'#x1':'#p1').click();},{passive:false});
+  el.addEventListener('click',()=>selectMode(i));inner.appendChild(el);mo.push(el);});
+ const step=d=>selectMode((names.indexOf(window.__mode)+d+names.length)%names.length);
+ q('#rot').addEventListener('click',()=>step(1));
+ q('#rot').addEventListener('wheel',e=>{e.preventDefault();step(e.deltaY>0?1:-1);},{passive:false});
  qa('#dirs .lamp[data-v]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.v,S=window.VC&&VC.S;
   if(S&&S.sel>=0){if(i>1)return;const want=i===0?'FWD':'REV',cur=S.chops[S.sel].dir,v=cur===want?'null':want;const m=q('#m2 button[data-v="'+v+'"]');if(m)m.click();return;}
   const m=q('#m2 button[data-v="'+i+'"]');if(m)m.click();}));
@@ -856,7 +862,8 @@ window.VC={S,applyAll};
  q('#onLamp').addEventListener('click',()=>{window.__off=!window.__off;q('#onLamp').classList.toggle('on',!window.__off);if(window.VC&&VC.applyAll)VC.applyAll();});
  q('#syLamp').addEventListener('click',()=>{window.__sync=!window.__sync;q('#syLamp').classList.toggle('on',window.__sync);});
  window.__sync=false;
- const sync=()=>{const S=window.VC&&VC.S;const t=q('#t1').textContent.replace('-',' ');const i=names.indexOf(t);
+ const sync=()=>{const S=window.VC&&VC.S;const t=q('#t1').textContent.replace('-',' ');const dirTxt=q('#t2').textContent;
+  const cur=(t==='STRAIGHT'&&dirTxt==='REVERSE')?'REVERSE':t;window.__mode=cur;const i=names.indexOf(cur);
   if(i>=0){rb.style.transform=`rotate(${ang[i]}deg)`;mo.forEach((el,k)=>el.classList.toggle('on',k===i));}
   const selc=S&&S.sel>=0?S.chops[S.sel]:null,d=q('#t2').textContent;
   qa('#dirs .lamp[data-v]').forEach(b=>{const k=+b.dataset.v;
