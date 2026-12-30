@@ -49,6 +49,7 @@
 
 <h2 id="modos">5. Los tres modos</h2>
 <p>El <strong>modo</strong> se elige con el botón de <strong>arriba a la izquierda de la pantalla</strong> y decide qué hace PITCHY con el tono.</p>
+<p>A la derecha de ese botón, la pantalla muestra el <strong>indicador de nota</strong>: la nota que sale por PITCHY, con su octava (por ejemplo, <em>A4</em>). Si va algo alta o baja (una décima parte de semitono o más), aparece una flechita hacia arriba o hacia abajo. Sale en todos los modos y con cualquier sonido, y desaparece cuando no suena nada.</p>
 <ul class="plain">
 <li><strong>TRANSPOSE</strong>: sube o baja todo el sonido los semitonos que marque PITCH. Es el modo de siempre para cambiar el tono de una acapella, un sample o un bajo.</li>
 <li><strong>ROBOT</strong>: lleva la voz a <strong>una sola nota</strong>, la que elijas, en la octava más cercana a tu voz. Da la voz robótica plana.</li>
@@ -89,18 +90,20 @@
 <li><strong>Todos empiezan con AMOUNT en 0.</strong> En cuanto lo subes, el efecto suena y se enciende solo. Puedes combinar varios a la vez.</li>
 <li>Stutter y Delay pueden ir sincronizados con el tempo de la canción o libres.</li>
 </ul>
-<p>La pantalla grande muestra abajo los cinco efectos y señala los que suenan, con sus ajustes. Funciona aunque el panel esté plegado: haz clic en el <strong>puntito</strong> de un efecto para encenderlo o apagarlo, haz clic en su <strong>nombre</strong> para ver su AMOUNT en grande, o arrastra un <strong>valor</strong> hacia arriba o abajo.</p>
+<p>La pantalla grande muestra abajo, en la fila de efectos, los cinco efectos (Stutter, Delay, Reverb, Chorus y Flanger) y señala los que suenan. Haz clic en el <strong>nombre</strong> de un efecto para encenderlo o apagarlo: si estaba a 0, se enciende al 25 %; si tenía cantidad, se enciende con ella y la pantalla grande muestra su <strong>AMOUNT</strong>. Al apagarlo, la cantidad se guarda.</p>
+<p><strong>Mini mandos.</strong> Junto al nombre de cada efecto hay un <strong>mini mando</strong> que marca su cantidad (<strong>AMOUNT</strong>), de 0 a 100 %, y la muestra en grande en la pantalla. Arrástralo o usa la rueda del ratón: desde 0, subirlo enciende el efecto, y a 0 lo para. Con doble clic escribes el número, y con clic derecho (o Alt + clic) vuelve a 0. Al moverlo, la pantalla grande muestra también el valor propio del efecto: el tiempo (Stutter y Delay), <em>Size</em> (Reverb), <em>Depth</em> (Chorus) o la velocidad (Flanger).</p>
 
 <h2 id="presets">8. Presets</h2>
-<p>Un <strong>preset</strong> es un ajuste ya preparado. PITCHY trae <strong>17</strong>, ordenados por tipo de sonido. Se cambian con las flechas junto al nombre o haciendo clic en el nombre para ver la lista.</p>
+<p>Un <strong>preset</strong> es un ajuste ya preparado. PITCHY trae <strong>25 de fábrica</strong> (con Default incluido), agrupados por tipo de sonido como salen en el menú. Se cambian con las flechas junto al nombre o haciendo clic en el nombre para ver la lista.</p>
 <ul class="plain">
-<li><strong>Voces:</strong> Deep Voice, Vocal Lift, Hard Tune, Warm Backing.</li>
-<li><strong>Efectos creativos:</strong> Robot Chop, Robot Voice, Double Up, Dirty Tune, Tape Slow.</li>
-<li><strong>Subidas (build ups):</strong> Build Up.</li>
-<li><strong>Bajos y sintes:</strong> Bass Octave, Synth Motion.</li>
-<li><strong>Baterías:</strong> Drum Crunch, Perc Flange.</li>
-<li><strong>Samples:</strong> Sample Echo, Sample Space.</li>
-<li><strong>Empezar de cero:</strong> Default.</li>
+<li><strong>Default</strong>: para empezar de cero.</li>
+<li><strong>VOX</strong> (7): Deep Voice, Vocal Lift, Warm Backing, Hard Tune, Dirty Tune, Space Chipmunk, Alien Choir.</li>
+<li><strong>PITCH</strong> (1): Double Up.</li>
+<li><strong>BASS</strong> (1): Bass Octave.</li>
+<li><strong>SYNTH</strong> (1): Synth Motion.</li>
+<li><strong>DRUMS</strong> (2): Drum Crunch, Perc Flange.</li>
+<li><strong>SAMPLES</strong> (3): Sample Echo, Sample Space, Infinite Echo.</li>
+<li><strong>FX</strong> (9): Robot Chop, Robot Voice, Tape Slow, Underwater Robot, Glitch Monster, Rave Siren, Broken Radio, Demon Stutter, Build Up.</li>
 </ul>
 <p><strong>Guardar tus ajustes:</strong> pulsa el icono del disco, junto al nombre del preset. Tus presets aparecen en <em>USER</em>. Si escribes <em>Carpeta/Nombre</em> (por ejemplo, <em>Voces/Mi voz</em>), se guardan dentro de esa carpeta.</p>
 
@@ -110,6 +113,7 @@
 <li><strong>Tamaño de la ventana:</strong> 100, 125 o 150 %.</li>
 <li><strong>Mix Lock:</strong> mantiene tu valor de MIX al cambiar de preset.</li>
 <li><strong>Limiter:</strong> la salida nunca pasa de 0 dB, así que no satura.</li>
+<li><strong>ECO:</strong> un interruptor que usa menos CPU en VOICE, LIVE y PRO, a cambio de algo menos de calidad. Viene apagado. Actívalo en proyectos grandes mientras produces y <strong>desactívalo al exportar</strong> para la máxima calidad. Los presets no lo cambian, y <em>Reset All</em> lo apaga.</li>
 <li><strong>Licencia:</strong> engranaje → <em>LICENSE</em> → <em>PASTE CODE</em>, y pegas el código que te llegó por email. Sin código, PITCHY funciona en modo demo.</li>
 <li><strong>Reset All:</strong> devuelve todos los ajustes a su valor inicial. Aparece el aviso <em>ALL RESET · CLICK TO UNDO</em>: si te equivocas, tienes unos 6 segundos para deshacerlo con un clic en él.</li>
 </ul>
@@ -124,5 +128,5 @@
 <h2>¿Algo no va como esperas?</h2>
 <p>Mira la <a href="ayuda.html">página de ayuda</a>: tiene respuestas para instalar, activar, recuperar tu código y los problemas más comunes. Si no encuentras la tuya, escríbenos a <a href="mailto:support@soundtastics.com">support@soundtastics.com</a>.</p>
 </main>
-<footer><a class="brand footerBrand" href="index.html"><img class="companyLogo" src="assets/soundtastics-symbol.png" alt="">soundtastics</a><p>© 2026 Soundtastics</p><div class="storeLinks"><a href="aviso-legal.html">Aviso legal</a><a href="condiciones.html">Condiciones</a><a href="privacidad.html">Privacidad</a><a href="devoluciones.html">Devoluciones</a><a href="guia.html">Guía de inicio</a><a href="ayuda.html">Ayuda</a><a href="recuperar.html">Recuperar licencia</a><a href="mailto:hello@soundtastics.com">hello@soundtastics.com</a></div></footer>
+<footer><a class="brand footerBrand" href="index.html"><img class="companyLogo" src="assets/soundtastics-symbol.png" alt="">soundtastics</a><p>© 2026 Soundtastics</p><div class="storeLinks"><a href="aviso-legal.html">Aviso legal</a><a href="condiciones.html">Condiciones</a><a href="privacidad.html">Privacidad</a><a href="devoluciones.html">Devoluciones</a><a href="empresa.html">Quiénes somos</a><a href="guia.html">Guía de inicio</a><a href="ayuda.html">Ayuda</a><a href="recuperar.html">Recuperar licencia</a><a href="mailto:support@soundtastics.com">support@soundtastics.com</a><a href="mailto:hello@soundtastics.com">hello@soundtastics.com</a></div></footer>
 </body></html>
