@@ -7,6 +7,6 @@ window.PITCHY_COMMERCE = Object.freeze({
   termsUrl: 'https://soundtastics.com/condiciones.html',
   privacyUrl: 'https://soundtastics.com/privacidad.html',
   // Installer links for /pitchy#descargar. Empty = button shows "Próximamente".
-  downloads: Object.freeze({ windows: '', windowsZip: '', mac: '', linux: '' }),
+  downloads: Object.freeze({ windows: '', windowsZip: '', mac: '' }),
   refundUrl: 'https://soundtastics.com/devoluciones.html'
 });
