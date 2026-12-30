@@ -2,7 +2,7 @@
 // The hosted checkout must own the price, taxes, order confirmation and delivery.
 window.PITCHY_COMMERCE = Object.freeze({
   salesEnabled: false,
-  checkoutUrl: 'https://buy.stripe.com/5kQ6oH7mXe4T3Uy2LjdUY01',
+  checkoutUrl: 'https://buy.stripe.com/00w9AT0Yze4Tcr41HfdUY02',
   supportEmail: 'hello@soundtastics.com',
   termsUrl: 'https://soundtastics.com/condiciones.html',
   privacyUrl: 'https://soundtastics.com/privacidad.html',
